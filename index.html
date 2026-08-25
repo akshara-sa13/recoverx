@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RecoverX — Failed Payment Recovery Agent</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div>
+          <p class="eyebrow">RecoverX · test-mode merchant ops</p>
+          <h1>Failed payment recovery agent</h1>
+          <p class="sub">
+            Detects why a payment failed, chooses a bounded action, executes it,
+            and reports money recovered. No blind retries. No LLM key required.
+          </p>
+        </div>
+        <div class="clock-box">
+          <span>Simulated clock</span>
+          <strong id="clock">—</strong>
+        </div>
+      </header>
+
+      <section class="metrics" id="metrics"></section>
+
+      <section class="toolbar">
+        <button id="btn-run" class="primary">Run recovery pass</button>
+        <button id="btn-advance">Advance 24 hours</button>
+        <button id="btn-reset" class="ghost">Reset demo</button>
+        <p class="hint">
+          Click a row for the audit trail. Evaluators: run pass → open one
+          insufficient-funds case and one mandate-expired case → advance 24h → run again.
+        </p>
+      </section>
+
+      <section class="layout">
+        <div class="table-wrap">
+          <div class="filters" id="filters"></div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Payment</th>
+                  <th>Customer</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                  <th>Root cause</th>
+                  <th>Decision</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="card" id="detail">
+            <h2>Select a payment</h2>
+            <p>The agent’s reasoning, gates, and actions appear here.</p>
+          </div>
+          <div class="card">
+            <h2>Hard gates</h2>
+            <ul class="rules">
+              <li>Max 3 charge retries. Never retry a duplicate.</li>
+              <li>Do not auto-charge abandoned checkouts or expired mandates.</li>
+              <li>Customer messages only 09:00–21:00 IST. Honour DND.</li>
+              <li>Insufficient funds: wait 24h before retry, then remind, then stop.</li>
+              <li>Every money action is logged. Failures fail closed.</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
